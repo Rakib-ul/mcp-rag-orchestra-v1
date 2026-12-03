@@ -1,6 +1,5 @@
 # mcp-rag-orchestra-v1
 
-# my-first-mcp-rag-orchestra
 
 My first MCP + RAG orchestration: a **local AI network engineer** that runs entirely on a laptop (no GPU, no cloud).
 Several small parts play together, each with one job:
