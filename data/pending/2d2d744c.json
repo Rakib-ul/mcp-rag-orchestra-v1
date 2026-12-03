@@ -1,0 +1,18 @@
+{
+  "id": "2d2d744c",
+  "status": "approved",
+  "device": "switch2",
+  "commands": [
+    "vlan 20",
+    "name IT"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 20 (template: create_vlan)",
+  "warnings": [
+    "Could not read current config to compare (TimeoutError)."
+  ],
+  "already_present": [],
+  "created": "2026-11-24T17:08:16"
+}

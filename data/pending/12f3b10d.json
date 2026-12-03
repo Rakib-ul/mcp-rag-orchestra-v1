@@ -1,0 +1,22 @@
+{
+  "id": "12f3b10d",
+  "status": "applied",
+  "device": "R1",
+  "commands": [
+    "vlan 20",
+    "name IT"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 20 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-19T12:35:07",
+  "backup": "C:\\netai\\data\\backups\\R1_20261119_123522_before_12f3b10d.cfg",
+  "errors": [
+    "% Invalid input detected at '^' marker.",
+    "% Invalid input detected at '^' marker."
+  ],
+  "applied": "2026-11-19T12:35:59"
+}

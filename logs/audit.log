@@ -1,0 +1,226 @@
+{"time": "2026-11-15T15:42:10", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-15T15:52:45", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-15T15:58:56", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-15T16:15:14", "event": "proposal", "id": "4d4c9a5e", "status": "pending", "device": "R1", "commands": ["No missing_info provided, proceeding with configuration.", "interface GigabitEthernet0/1", "no shutdown", "switchport mode access", "switchport access vlan 20", "name voice", "exit"], "verify_commands": ["show ip interface brief | include GigabitEthernet0/1", "show running-config | include voiceVLAN", "show private-vlan", "show cdp neighbors detail", "show ip route", "show ip phone", "show isis adjacency", "show isis database", "show isis neighbor", "show isis topology", "show vlan", "show vlans"], "reason": "The configuration includes setting up VLAN 20 as an access VLAN with the name 'voice' on interface GigabitEthernet0/1. The verify_commands list covers various aspects to ensure the changes are applied and visible, including CDP neighbors, routing information, and voice phone configurations. These commands will help in verifying that the VLAN is correctly configured and accessible for IP phones connected via this interface.", "warnings": ["'No missing_info provided, proceeding with configuration.': REMOVES configuration"], "already_present": ["interface GigabitEthernet0/1", "no shutdown"], "created": "2026-11-15T16:15:14"}
+{"time": "2026-11-15T16:16:49", "event": "rejected", "id": "4d4c9a5e", "reason": "testign"}
+{"time": "2026-11-15T16:28:08", "event": "proposal", "id": "601321e0", "status": "pending", "device": "R1", "commands": ["router ospf 1", "network 10.0.0.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "Enable OSPF 1 on 10.0.0.0 0.0.0.255 in area 0 (template: ospf_network)", "warnings": ["'router ospf 1': routing protocol change", "Could not read current config to compare (TimeoutError)."], "already_present": [], "created": "2026-11-15T16:28:08"}
+{"time": "2026-11-15T16:28:08", "event": "rejected", "id": "601321e0", "reason": ""}
+{"time": "2026-11-15T16:46:40", "event": "proposal", "id": "7cd28b14", "status": "pending", "device": "R1", "commands": ["vlan 20", "name voice"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 20 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-15T16:46:40"}
+{"time": "2026-11-15T16:46:54", "event": "approved", "id": "7cd28b14"}
+{"time": "2026-11-15T16:46:54", "event": "applied", "id": "7cd28b14", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261115_164654_before_7cd28b14.cfg"}
+{"time": "2026-11-15T17:09:07", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-15T17:18:10", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-15T17:22:18", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-15T17:34:16", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-15T17:35:49", "event": "show", "device": "R1", "command": "show interfaces"}
+{"time": "2026-11-15T17:38:13", "event": "proposal", "id": "f99344b9", "status": "pending", "device": "R1", "commands": ["interface Ethernet0/0", "ip address 10.1.1.1 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface Ethernet0/0", "show ip interface brief"], "reason": "Set Ethernet0/0 to 10.1.1.1 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 10.1.1.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-15T17:38:13"}
+{"time": "2026-11-15T17:38:44", "event": "approved", "id": "f99344b9"}
+{"time": "2026-11-15T17:39:32", "event": "applied", "id": "f99344b9", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261115_173853_before_f99344b9.cfg"}
+{"time": "2026-11-15T17:39:44", "event": "save", "device": "R1"}
+{"time": "2026-11-15T17:40:52", "event": "proposal", "id": "896cfe52", "status": "pending", "device": "R2", "commands": ["interface Ethernet0/0", "ip address 10.1.1.2 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface Ethernet0/0", "show ip interface brief"], "reason": "Set Ethernet0/0 to 10.1.1.2 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 10.1.1.2 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-15T17:40:52"}
+{"time": "2026-11-15T17:40:56", "event": "approved", "id": "896cfe52"}
+{"time": "2026-11-15T17:41:42", "event": "applied", "id": "896cfe52", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261115_174105_before_896cfe52.cfg"}
+{"time": "2026-11-15T17:41:46", "event": "save", "device": "R2"}
+{"time": "2026-11-15T17:44:04", "event": "proposal", "id": "ff779d82", "status": "pending", "device": "R1", "commands": ["router ospf 1", "network 10.1.1.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "Enable OSPF 1 on 10.1.1.0 0.0.0.255 in area 0 (template: ospf_network)", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-15T17:44:04"}
+{"time": "2026-11-15T17:44:11", "event": "rejected", "id": "ff779d82", "reason": "yes"}
+{"time": "2026-11-15T17:44:35", "event": "proposal", "id": "6be8a11c", "status": "pending", "device": "R1", "commands": ["router ospf 1", "network 10.1.1.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "Enable OSPF 1 on 10.1.1.0 0.0.0.255 in area 0 (template: ospf_network)", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-15T17:44:35"}
+{"time": "2026-11-15T17:44:38", "event": "approved", "id": "6be8a11c"}
+{"time": "2026-11-15T17:45:24", "event": "applied", "id": "6be8a11c", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261115_174448_before_6be8a11c.cfg"}
+{"time": "2026-11-15T17:47:47", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-15T17:48:50", "event": "proposal", "id": "ac2da840", "status": "pending", "device": "R2", "commands": ["router ospf 1", "network 10.1.1.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "Enable OSPF 1 on 10.1.1.0 0.0.0.255 in area 0 (template: ospf_network)", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-15T17:48:50"}
+{"time": "2026-11-15T17:48:54", "event": "approved", "id": "ac2da840"}
+{"time": "2026-11-15T17:49:39", "event": "applied", "id": "ac2da840", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261115_174902_before_ac2da840.cfg"}
+{"time": "2026-11-15T17:50:16", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-19T10:44:00", "event": "proposal", "id": "d88e88af", "status": "pending", "device": "R1", "commands": ["vlan 10"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": ["Could not read current config to compare (TimeoutError)."], "already_present": [], "created": "2026-11-19T10:44:00"}
+{"time": "2026-11-19T10:44:15", "event": "approved", "id": "d88e88af"}
+{"time": "2026-11-19T12:29:52", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-19T12:31:34", "event": "show", "device": "R1", "command": "show vlan"}
+{"time": "2026-11-19T12:31:49", "event": "show", "device": "R1", "command": "show vlan detail"}
+{"time": "2026-11-19T12:33:04", "event": "show", "device": "R1", "command": "show vlan"}
+{"time": "2026-11-19T12:33:48", "event": "show", "device": "R1", "command": "show vlan brief"}
+{"time": "2026-11-19T12:35:07", "event": "proposal", "id": "12f3b10d", "status": "pending", "device": "R1", "commands": ["vlan 20", "name IT"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 20 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-19T12:35:07"}
+{"time": "2026-11-19T12:35:13", "event": "approved", "id": "12f3b10d"}
+{"time": "2026-11-19T12:35:59", "event": "applied", "id": "12f3b10d", "device": "R1", "errors": ["% Invalid input detected at '^' marker.", "% Invalid input detected at '^' marker."], "backup": "C:\\netai\\data\\backups\\R1_20261119_123522_before_12f3b10d.cfg"}
+{"time": "2026-11-19T12:41:32", "event": "proposal", "id": "b20169d5", "status": "pending", "device": "R1", "commands": ["hostname r1"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to r1 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-19T12:41:32"}
+{"time": "2026-11-19T12:41:50", "event": "approved", "id": "b20169d5"}
+{"time": "2026-11-19T12:42:23", "event": "applied", "id": "b20169d5", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261119_124159_before_b20169d5.cfg"}
+{"time": "2026-11-19T12:42:39", "event": "save", "device": "R1"}
+{"time": "2026-11-19T12:45:56", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-19T12:46:25", "event": "proposal", "id": "2323536d", "status": "pending", "device": "R1", "commands": ["router ospf 1", "network 10.1.1.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "OSPF 1 area 0: networks discovered from live config; assumed process 1, area 0", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-19T12:46:25"}
+{"time": "2026-11-19T12:47:16", "event": "approved", "id": "2323536d"}
+{"time": "2026-11-19T12:47:56", "event": "applied", "id": "2323536d", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261119_124724_before_2323536d.cfg"}
+{"time": "2026-11-19T12:48:25", "event": "save", "device": "R1"}
+{"time": "2026-11-22T15:32:11", "event": "proposal", "id": "5b8cb072", "status": "pending", "device": "R1", "commands": ["vlan 20", "name voice"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 20 (template: create_vlan)", "warnings": ["Could not read current config to compare (TimeoutError)."], "already_present": [], "created": "2026-11-22T15:32:11"}
+{"time": "2026-11-23T11:33:15", "event": "rejected", "id": "5b8cb072", "reason": ""}
+{"time": "2026-11-23T11:34:48", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T11:57:38", "event": "proposal", "id": "d6ebdfcc", "status": "pending", "device": "Node32771", "commands": ["hostname R3"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to R3 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-23T11:57:38"}
+{"time": "2026-11-23T11:58:03", "event": "approved", "id": "d6ebdfcc"}
+{"time": "2026-11-23T11:58:34", "event": "applied", "id": "d6ebdfcc", "device": "Node32771", "errors": [], "backup": "C:\\netai\\data\\backups\\Node32771_20261123_115811_before_d6ebdfcc.cfg"}
+{"time": "2026-11-23T11:58:45", "event": "save", "device": "Node32771"}
+{"time": "2026-11-23T12:10:37", "event": "proposal", "id": "ae4c49a0", "status": "pending", "device": "R1", "commands": ["hostname router1"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to router1 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-23T12:10:37"}
+{"time": "2026-11-23T12:10:51", "event": "proposal", "id": "1dca276d", "status": "pending", "device": "R2", "commands": ["hostname router2"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to router2 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-23T12:10:51"}
+{"time": "2026-11-23T12:11:06", "event": "proposal", "id": "53a58c2c", "status": "pending", "device": "R3", "commands": ["hostname router3"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to router3 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-23T12:11:06"}
+{"time": "2026-11-23T12:11:25", "event": "approved", "id": "1dca276d"}
+{"time": "2026-11-23T12:11:56", "event": "applied", "id": "1dca276d", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261123_121133_before_1dca276d.cfg"}
+{"time": "2026-11-23T12:12:06", "event": "rejected", "id": "53a58c2c", "reason": ""}
+{"time": "2026-11-23T12:12:09", "event": "rejected", "id": "ae4c49a0", "reason": ""}
+{"time": "2026-11-23T12:14:34", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:14:42", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:14:50", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:19:18", "event": "proposal", "id": "6767a0bb", "status": "pending", "device": "R1", "commands": ["interface e0/0", "ip address 10.10.10.1 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface e0/0", "show ip interface brief"], "reason": "Set e0/0 to 10.10.10.1 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 10.10.10.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-23T12:19:18"}
+{"time": "2026-11-23T12:19:35", "event": "proposal", "id": "5262531a", "status": "pending", "device": "R2", "commands": ["interface e0/0", "ip address 10.10.20.1 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface e0/0", "show ip interface brief"], "reason": "Set e0/0 to 10.10.20.1 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 10.10.20.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-23T12:19:35"}
+{"time": "2026-11-23T12:19:50", "event": "approved", "id": "5262531a"}
+{"time": "2026-11-23T12:20:30", "event": "applied", "id": "5262531a", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261123_121958_before_5262531a.cfg"}
+{"time": "2026-11-23T12:20:39", "event": "save", "device": "R2"}
+{"time": "2026-11-23T12:20:52", "event": "approved", "id": "6767a0bb"}
+{"time": "2026-11-23T12:21:33", "event": "applied", "id": "6767a0bb", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261123_122102_before_6767a0bb.cfg"}
+{"time": "2026-11-23T12:21:38", "event": "save", "device": "R1"}
+{"time": "2026-11-23T12:22:26", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:22:33", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:22:54", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:24:26", "event": "proposal", "id": "c93fa94e", "status": "pending", "device": "R3", "commands": ["interface e0/0", "ip address 10.10.30.1 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface e0/0", "show ip interface brief"], "reason": "Set e0/0 to 10.10.30.1 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 10.10.30.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-23T12:24:26"}
+{"time": "2026-11-23T12:25:10", "event": "approved", "id": "c93fa94e"}
+{"time": "2026-11-23T12:25:55", "event": "applied", "id": "c93fa94e", "device": "R3", "errors": [], "backup": "C:\\netai\\data\\backups\\R3_20261123_122518_before_c93fa94e.cfg"}
+{"time": "2026-11-23T12:26:03", "event": "save", "device": "R3"}
+{"time": "2026-11-23T12:35:17", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:35:25", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:36:13", "event": "proposal", "id": "6094b8f7", "status": "pending", "device": "router2", "commands": ["hostname R2"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to R2 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-23T12:36:13"}
+{"time": "2026-11-23T12:36:21", "event": "rejected", "id": "6094b8f7", "reason": ""}
+{"time": "2026-11-23T12:38:22", "event": "proposal", "id": "997cf695", "status": "pending", "device": "router2", "commands": ["hostname R2"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to R2 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-23T12:38:22"}
+{"time": "2026-11-23T12:38:37", "event": "rejected", "id": "997cf695", "reason": ""}
+{"time": "2026-11-23T12:45:23", "event": "show", "device": "router2", "command": "show running-config | include hostname"}
+{"time": "2026-11-23T12:46:10", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:46:18", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:46:25", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:48:51", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:48:59", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:49:07", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:50:39", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-23T12:50:58", "event": "proposal", "id": "ba6dd76e", "status": "pending", "device": "R1", "commands": ["router ospf 1", "network 10.10.10.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "OSPF 1 area 0: networks discovered from live config", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-23T12:50:58"}
+{"time": "2026-11-23T12:50:58", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-23T12:51:13", "event": "proposal", "id": "c68a49a7", "status": "pending", "device": "R2", "commands": ["router ospf 1", "network 10.10.20.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "OSPF 1 area 0: networks discovered from live config", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-23T12:51:13"}
+{"time": "2026-11-23T12:51:13", "event": "show", "device": "R3", "command": "show running-config"}
+{"time": "2026-11-23T12:51:29", "event": "proposal", "id": "53522fec", "status": "pending", "device": "R3", "commands": ["router ospf 1", "network 10.10.30.0 0.0.0.255 area 0"], "verify_commands": ["show ip ospf neighbor", "show ip protocols | section ospf"], "reason": "OSPF 1 area 0: networks discovered from live config", "warnings": ["'router ospf 1': routing protocol change"], "already_present": [], "created": "2026-11-23T12:51:29"}
+{"time": "2026-11-23T12:51:40", "event": "approved", "id": "53522fec"}
+{"time": "2026-11-23T12:52:20", "event": "applied", "id": "53522fec", "device": "R3", "errors": [], "backup": "C:\\netai\\data\\backups\\R3_20261123_125148_before_53522fec.cfg"}
+{"time": "2026-11-23T12:52:24", "event": "save", "device": "R3"}
+{"time": "2026-11-23T12:52:38", "event": "approved", "id": "ba6dd76e"}
+{"time": "2026-11-23T12:53:17", "event": "applied", "id": "ba6dd76e", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261123_125246_before_ba6dd76e.cfg"}
+{"time": "2026-11-23T12:53:21", "event": "save", "device": "R1"}
+{"time": "2026-11-23T12:53:32", "event": "approved", "id": "c68a49a7"}
+{"time": "2026-11-23T12:54:13", "event": "applied", "id": "c68a49a7", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261123_125341_before_c68a49a7.cfg"}
+{"time": "2026-11-23T12:54:16", "event": "save", "device": "R2"}
+{"time": "2026-11-23T12:55:00", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:55:07", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:55:16", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-23T12:59:07", "event": "proposal", "id": "888f69a2", "status": "pending", "device": "R1", "commands": ["interface e0/1", "ip address 192.168.10.1 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface e0/1", "show ip interface brief"], "reason": "Set e0/1 to 192.168.10.1 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 192.168.10.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-23T12:59:07"}
+{"time": "2026-11-23T12:59:25", "event": "proposal", "id": "c4afbde2", "status": "pending", "device": "R2", "commands": ["interface e0/1", "ip address 192.168.20.1 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface e0/1", "show ip interface brief"], "reason": "Set e0/1 to 192.168.20.1 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 192.168.20.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-23T12:59:25"}
+{"time": "2026-11-23T12:59:29", "event": "approved", "id": "888f69a2"}
+{"time": "2026-11-23T13:00:08", "event": "applied", "id": "888f69a2", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261123_125937_before_888f69a2.cfg"}
+{"time": "2026-11-23T13:00:13", "event": "save", "device": "R1"}
+{"time": "2026-11-23T13:00:26", "event": "approved", "id": "c4afbde2"}
+{"time": "2026-11-23T13:01:06", "event": "applied", "id": "c4afbde2", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261123_130035_before_c4afbde2.cfg"}
+{"time": "2026-11-23T13:01:12", "event": "save", "device": "R2"}
+{"time": "2026-11-23T13:28:13", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-23T13:28:21", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-23T13:28:46", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-23T13:28:53", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-23T13:30:22", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-23T13:30:30", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-23T13:31:35", "event": "proposal", "id": "6798dbd5", "status": "pending", "device": "R2", "commands": ["interface e0/1", "ip address 192.168.10.10 255.255.255.0", "no shutdown"], "verify_commands": ["show running-config interface e0/1", "show ip interface brief"], "reason": "Set e0/1 to 192.168.10.10 255.255.255.0 (template: interface_ip)", "warnings": ["'ip address 192.168.10.10 255.255.255.0': changes an IP address: if this is the management interface you may lose access"], "already_present": [], "created": "2026-11-23T13:31:35"}
+{"time": "2026-11-23T13:31:36", "event": "approved", "id": "6798dbd5"}
+{"time": "2026-11-23T13:32:16", "event": "applied", "id": "6798dbd5", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261123_133144_before_6798dbd5.cfg"}
+{"time": "2026-11-23T13:33:00", "event": "save", "device": "R2"}
+{"time": "2026-11-23T13:33:24", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-23T13:33:31", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-23T13:33:47", "event": "proposal", "id": "ab1695f3", "status": "pending", "device": "R1", "commands": ["ip route 10.10.20.0 255.255.255.0 192.168.10.10"], "verify_commands": ["show ip route static", "show ip interface brief"], "reason": "Static routes toward the other device via 192.168.10.10", "warnings": ["'ip route 10.10.20.0 255.255.255.0 192.168.10.10': static route change"], "already_present": [], "created": "2026-11-23T13:33:47"}
+{"time": "2026-11-23T13:33:55", "event": "proposal", "id": "2cb1bf31", "status": "pending", "device": "R2", "commands": ["ip route 10.10.10.0 255.255.255.0 192.168.10.1"], "verify_commands": ["show ip route static", "show ip interface brief"], "reason": "Static routes toward the other device via 192.168.10.1", "warnings": ["'ip route 10.10.10.0 255.255.255.0 192.168.10.1': static route change"], "already_present": [], "created": "2026-11-23T13:33:55"}
+{"time": "2026-11-23T13:34:02", "event": "approved", "id": "2cb1bf31"}
+{"time": "2026-11-23T13:34:42", "event": "applied", "id": "2cb1bf31", "device": "R2", "errors": [], "backup": "C:\\netai\\data\\backups\\R2_20261123_133410_before_2cb1bf31.cfg"}
+{"time": "2026-11-23T13:34:47", "event": "save", "device": "R2"}
+{"time": "2026-11-23T13:35:00", "event": "approved", "id": "ab1695f3"}
+{"time": "2026-11-23T13:35:41", "event": "applied", "id": "ab1695f3", "device": "R1", "errors": [], "backup": "C:\\netai\\data\\backups\\R1_20261123_133508_before_ab1695f3.cfg"}
+{"time": "2026-11-23T13:35:47", "event": "save", "device": "R1"}
+{"time": "2026-11-24T15:42:27", "event": "show", "device": "Node32772", "command": "show running-config | include hostname"}
+{"time": "2026-11-24T15:43:40", "event": "proposal", "id": "f5e10bae", "status": "pending", "device": "Node32773", "commands": ["hostname switch2"], "verify_commands": ["show running-config | include hostname"], "reason": "Set hostname to switch2 (template: set_hostname)", "warnings": [], "already_present": [], "created": "2026-11-24T15:43:40"}
+{"time": "2026-11-24T15:43:46", "event": "rejected", "id": "f5e10bae", "reason": ""}
+{"time": "2026-11-24T15:43:56", "event": "show", "device": "Node32773", "command": "show running-config | include hostname"}
+{"time": "2026-11-24T15:44:36", "event": "show", "device": "switch1", "command": "show interface"}
+{"time": "2026-11-24T15:45:36", "event": "show", "device": "switch1", "command": "show interface status"}
+{"time": "2026-11-24T15:45:46", "event": "show", "device": "switch2", "command": "show interface status"}
+{"time": "2026-11-24T15:46:43", "event": "proposal", "id": "9d0a49da", "status": "pending", "device": "R1", "commands": ["vlan 10", "name HR"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:46:43"}
+{"time": "2026-11-24T15:46:55", "event": "proposal", "id": "d0f82d67", "status": "pending", "device": "R2", "commands": ["vlan 10", "name HR"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:46:55"}
+{"time": "2026-11-24T15:47:05", "event": "proposal", "id": "8d8a3e2e", "status": "pending", "device": "R3", "commands": ["vlan 10", "name HR"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:47:05"}
+{"time": "2026-11-24T15:47:15", "event": "proposal", "id": "e5d48724", "status": "pending", "device": "switch1", "commands": ["vlan 10", "name HR"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:47:15"}
+{"time": "2026-11-24T15:47:25", "event": "proposal", "id": "2e3d0f75", "status": "pending", "device": "switch2", "commands": ["vlan 10", "name HR"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:47:25"}
+{"time": "2026-11-24T15:47:30", "event": "approved", "id": "2e3d0f75"}
+{"time": "2026-11-24T15:48:12", "event": "applied", "id": "2e3d0f75", "device": "switch2", "errors": [], "backup": "C:\\netai\\data\\backups\\switch2_20261124_154741_before_2e3d0f75.cfg"}
+{"time": "2026-11-24T15:48:18", "event": "save", "device": "switch2"}
+{"time": "2026-11-24T15:48:33", "event": "approved", "id": "8d8a3e2e"}
+{"time": "2026-11-24T15:49:13", "event": "applied", "id": "8d8a3e2e", "device": "R3", "errors": ["% Invalid input detected at '^' marker.", "% Invalid input detected at '^' marker."], "backup": "C:\\netai\\data\\backups\\R3_20261124_154843_before_8d8a3e2e.cfg"}
+{"time": "2026-11-24T15:49:37", "event": "rejected", "id": "9d0a49da", "reason": ""}
+{"time": "2026-11-24T15:49:41", "event": "rejected", "id": "d0f82d67", "reason": "no"}
+{"time": "2026-11-24T15:49:45", "event": "rejected", "id": "e5d48724", "reason": "no"}
+{"time": "2026-11-24T15:50:37", "event": "proposal", "id": "a8e09194", "status": "pending", "device": "switch1", "commands": ["vlan 10", "name Hr"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:50:37"}
+{"time": "2026-11-24T15:50:41", "event": "approved", "id": "a8e09194"}
+{"time": "2026-11-24T15:52:14", "event": "proposal", "id": "e5fc1cdc", "status": "pending", "device": "switch1", "commands": ["vlan 10", "name Hr"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:52:14"}
+{"time": "2026-11-24T15:53:49", "event": "rejected", "id": "e5fc1cdc", "reason": ""}
+{"time": "2026-11-24T15:54:24", "event": "proposal", "id": "e2c1648b", "status": "pending", "device": "switch1", "commands": ["vlan 10", "name Hr"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:54:24"}
+{"time": "2026-11-24T15:54:28", "event": "rejected", "id": "e2c1648b", "reason": "yes"}
+{"time": "2026-11-24T15:54:59", "event": "proposal", "id": "d86cd110", "status": "pending", "device": "switch1", "commands": ["vlan 10", "name Hr"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T15:54:59"}
+{"time": "2026-11-24T15:55:02", "event": "approved", "id": "d86cd110"}
+{"time": "2026-11-24T15:55:57", "event": "applied", "id": "d86cd110", "device": "switch1", "errors": [], "backup": "C:\\netai\\data\\backups\\switch1_20261124_155516_before_d86cd110.cfg"}
+{"time": "2026-11-24T15:56:51", "event": "save", "device": "switch1"}
+{"time": "2026-11-24T15:59:01", "event": "show", "device": "switch1", "command": "show vlan"}
+{"time": "2026-11-24T15:59:10", "event": "show", "device": "switch2", "command": "show vlan"}
+{"time": "2026-11-24T16:19:28", "event": "show", "device": "switch1", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:20:07", "event": "show", "device": "switch2", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:21:01", "event": "show", "device": "switch1", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:21:15", "event": "show", "device": "switch2", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:22:12", "event": "show", "device": "R1", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:22:31", "event": "show", "device": "R2", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:22:44", "event": "show", "device": "R3", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:22:54", "event": "show", "device": "switch1", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:23:07", "event": "show", "device": "switch2", "command": "show ip interface brief"}
+{"time": "2026-11-24T16:26:09", "event": "show", "device": "switch1", "command": "show running-config"}
+{"time": "2026-11-24T16:26:19", "event": "show", "device": "R1", "command": "show running-config"}
+{"time": "2026-11-24T16:26:27", "event": "show", "device": "R2", "command": "show running-config"}
+{"time": "2026-11-24T16:26:36", "event": "show", "device": "R3", "command": "show running-config"}
+{"time": "2026-11-24T16:26:45", "event": "show", "device": "switch2", "command": "show running-config"}
+{"time": "2026-11-24T16:26:56", "event": "show", "device": "switch1", "command": "ping 10.10.10.1 repeat 3 timeout 1"}
+{"time": "2026-11-24T16:32:54", "event": "show", "device": "switch1", "command": "show running-config"}
+{"time": "2026-11-24T16:33:04", "event": "show", "device": "switch2", "command": "show running-config"}
+{"time": "2026-11-24T16:34:26", "event": "proposal", "id": "4332ae47", "status": "pending", "device": "switch1", "commands": ["interface e0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk", "switchport trunk allowed vlan all"], "verify_commands": ["show running-config interface e0/1", "show interfaces trunk"], "reason": "Make e0/1 a trunk and allow all VLANs (template: trunk_port)", "warnings": ["'switchport trunk allowed vlan all': REPLACES the whole allowed-VLAN list (did you mean 'add'?)"], "already_present": [], "created": "2026-11-24T16:34:26"}
+{"time": "2026-11-24T16:34:37", "event": "proposal", "id": "fd512408", "status": "pending", "device": "switch2", "commands": ["interface e0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk", "switchport trunk allowed vlan all"], "verify_commands": ["show running-config interface e0/1", "show interfaces trunk"], "reason": "Make e0/1 a trunk and allow all VLANs (template: trunk_port)", "warnings": ["'switchport trunk allowed vlan all': REPLACES the whole allowed-VLAN list (did you mean 'add'?)"], "already_present": [], "created": "2026-11-24T16:34:37"}
+{"time": "2026-11-24T16:34:53", "event": "approved", "id": "4332ae47"}
+{"time": "2026-11-24T16:35:39", "event": "approved", "id": "fd512408"}
+{"time": "2026-11-24T16:37:13", "event": "proposal", "id": "22c1af9c", "status": "pending", "device": "switch1", "commands": ["interface e0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk", "switchport trunk allowed vlan all"], "verify_commands": ["show running-config interface e0/1", "show interfaces trunk"], "reason": "Make e0/1 a trunk and allow all VLANs (template: trunk_port)", "warnings": ["'switchport trunk allowed vlan all': REPLACES the whole allowed-VLAN list (did you mean 'add'?)"], "already_present": ["switchport trunk encapsulation dot1q", "switchport mode trunk"], "created": "2026-11-24T16:37:13"}
+{"time": "2026-11-24T16:37:25", "event": "proposal", "id": "6ceb8d88", "status": "pending", "device": "switch2", "commands": ["interface e0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk", "switchport trunk allowed vlan all"], "verify_commands": ["show running-config interface e0/1", "show interfaces trunk"], "reason": "Make e0/1 a trunk and allow all VLANs (template: trunk_port)", "warnings": ["'switchport trunk allowed vlan all': REPLACES the whole allowed-VLAN list (did you mean 'add'?)", "Could not read current config to compare (NetmikoAuthenticationException)."], "already_present": [], "created": "2026-11-24T16:37:25"}
+{"time": "2026-11-24T16:38:59", "event": "rejected", "id": "22c1af9c", "reason": ""}
+{"time": "2026-11-24T16:39:03", "event": "rejected", "id": "6ceb8d88", "reason": "no"}
+{"time": "2026-11-24T16:39:31", "event": "proposal", "id": "32902ac2", "status": "pending", "device": "switch1", "commands": ["interface e0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk", "switchport trunk allowed vlan all"], "verify_commands": ["show running-config interface e0/1", "show interfaces trunk"], "reason": "Make e0/1 a trunk and allow all VLANs (template: trunk_port)", "warnings": ["'switchport trunk allowed vlan all': REPLACES the whole allowed-VLAN list (did you mean 'add'?)"], "already_present": ["switchport trunk encapsulation dot1q", "switchport mode trunk"], "created": "2026-11-24T16:39:31"}
+{"time": "2026-11-24T16:39:44", "event": "proposal", "id": "da2fe058", "status": "pending", "device": "switch2", "commands": ["interface e0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk", "switchport trunk allowed vlan all"], "verify_commands": ["show running-config interface e0/1", "show interfaces trunk"], "reason": "Make e0/1 a trunk and allow all VLANs (template: trunk_port)", "warnings": ["'switchport trunk allowed vlan all': REPLACES the whole allowed-VLAN list (did you mean 'add'?)"], "already_present": [], "created": "2026-11-24T16:39:44"}
+{"time": "2026-11-24T16:39:52", "event": "approved", "id": "32902ac2"}
+{"time": "2026-11-24T16:41:12", "event": "applied", "id": "32902ac2", "device": "switch1", "errors": [], "backup": "C:\\netai\\data\\backups\\switch1_20261124_164003_before_32902ac2.cfg"}
+{"time": "2026-11-24T16:41:24", "event": "save", "device": "switch1"}
+{"time": "2026-11-24T16:55:29", "event": "rejected", "id": "da2fe058", "reason": ""}
+{"time": "2026-11-24T16:57:15", "event": "proposal", "id": "7f1e0ae3", "status": "pending", "device": "switch1", "commands": ["vlan 10"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T16:57:15"}
+{"time": "2026-11-24T16:57:27", "event": "proposal", "id": "14de90fd", "status": "pending", "device": "switch2", "commands": ["vlan 10"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 10 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T16:57:27"}
+{"time": "2026-11-24T16:57:37", "event": "approved", "id": "14de90fd"}
+{"time": "2026-11-24T16:58:16", "event": "applied", "id": "14de90fd", "device": "switch2", "errors": [], "backup": "C:\\netai\\data\\backups\\switch2_20261124_165746_before_14de90fd.cfg"}
+{"time": "2026-11-24T16:58:21", "event": "save", "device": "switch2"}
+{"time": "2026-11-24T16:58:36", "event": "approved", "id": "7f1e0ae3"}
+{"time": "2026-11-24T16:59:12", "event": "applied", "id": "7f1e0ae3", "device": "switch1", "errors": [], "backup": "C:\\netai\\data\\backups\\switch1_20261124_165845_before_7f1e0ae3.cfg"}
+{"time": "2026-11-24T16:59:21", "event": "save", "device": "switch1"}
+{"time": "2026-11-24T17:01:25", "event": "proposal", "id": "6883e027", "status": "pending", "device": "switch1", "commands": ["interface Vlan10", "no shutdown"], "verify_commands": ["show ip interface brief"], "reason": "Bring Vlan10 up (administratively) (template: interface_state)", "warnings": [], "already_present": [], "created": "2026-11-24T17:01:25"}
+{"time": "2026-11-24T17:01:34", "event": "proposal", "id": "b90c4068", "status": "pending", "device": "switch2", "commands": ["interface Vlan10", "no shutdown"], "verify_commands": ["show ip interface brief"], "reason": "Bring Vlan10 up (administratively) (template: interface_state)", "warnings": [], "already_present": [], "created": "2026-11-24T17:01:34"}
+{"time": "2026-11-24T17:01:45", "event": "approved", "id": "6883e027"}
+{"time": "2026-11-24T17:04:40", "event": "rejected", "id": "b90c4068", "reason": ""}
+{"time": "2026-11-24T17:06:58", "event": "proposal", "id": "c23cd3d9", "status": "pending", "device": "switch1", "commands": ["vlan 20", "name IT"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 20 (template: create_vlan)", "warnings": ["Could not read current config to compare (TimeoutError)."], "already_present": [], "created": "2026-11-24T17:06:58"}
+{"time": "2026-11-24T17:08:16", "event": "proposal", "id": "2d2d744c", "status": "pending", "device": "switch2", "commands": ["vlan 20", "name IT"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 20 (template: create_vlan)", "warnings": ["Could not read current config to compare (TimeoutError)."], "already_present": [], "created": "2026-11-24T17:08:16"}
+{"time": "2026-11-24T17:09:07", "event": "approved", "id": "2d2d744c"}
+{"time": "2026-11-24T17:10:44", "event": "rejected", "id": "c23cd3d9", "reason": ""}
+{"time": "2026-11-24T17:15:06", "event": "proposal", "id": "64e74d57", "status": "pending", "device": "switch1", "commands": ["vlan 30", "name employee"], "verify_commands": ["show vlan brief"], "reason": "Create VLAN 30 (template: create_vlan)", "warnings": [], "already_present": [], "created": "2026-11-24T17:15:06"}
+{"time": "2026-11-24T17:15:14", "event": "approved", "id": "64e74d57"}
+{"time": "2026-11-24T17:16:02", "event": "applied", "id": "64e74d57", "device": "switch1", "errors": [], "backup": "C:\\netai\\data\\backups\\switch1_20261124_171525_before_64e74d57.cfg"}
+{"time": "2026-11-24T17:16:13", "event": "save", "device": "switch1"}

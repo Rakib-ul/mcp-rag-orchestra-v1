@@ -1,0 +1,18 @@
+{
+  "id": "d6ebdfcc",
+  "status": "applied",
+  "device": "Node32771",
+  "commands": [
+    "hostname R3"
+  ],
+  "verify_commands": [
+    "show running-config | include hostname"
+  ],
+  "reason": "Set hostname to R3 (template: set_hostname)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-23T11:57:38",
+  "backup": "C:\\netai\\data\\backups\\Node32771_20261123_115811_before_d6ebdfcc.cfg",
+  "errors": [],
+  "applied": "2026-11-23T11:58:34"
+}

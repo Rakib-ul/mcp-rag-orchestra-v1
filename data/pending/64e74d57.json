@@ -1,0 +1,19 @@
+{
+  "id": "64e74d57",
+  "status": "applied",
+  "device": "switch1",
+  "commands": [
+    "vlan 30",
+    "name employee"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 30 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T17:15:06",
+  "backup": "C:\\netai\\data\\backups\\switch1_20261124_171525_before_64e74d57.cfg",
+  "errors": [],
+  "applied": "2026-11-24T17:16:02"
+}

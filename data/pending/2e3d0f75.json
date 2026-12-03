@@ -1,0 +1,19 @@
+{
+  "id": "2e3d0f75",
+  "status": "applied",
+  "device": "switch2",
+  "commands": [
+    "vlan 10",
+    "name HR"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 10 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T15:47:25",
+  "backup": "C:\\netai\\data\\backups\\switch2_20261124_154741_before_2e3d0f75.cfg",
+  "errors": [],
+  "applied": "2026-11-24T15:48:12"
+}

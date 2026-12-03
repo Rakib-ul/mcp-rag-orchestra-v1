@@ -1,0 +1,16 @@
+{
+  "id": "f5e10bae",
+  "status": "rejected",
+  "device": "Node32773",
+  "commands": [
+    "hostname switch2"
+  ],
+  "verify_commands": [
+    "show running-config | include hostname"
+  ],
+  "reason": "Set hostname to switch2 (template: set_hostname)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T15:43:40",
+  "reject_reason": ""
+}

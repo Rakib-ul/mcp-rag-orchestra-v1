@@ -1,0 +1,8 @@
+Configuring OSPF on a Cisco IOS router.
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.0.0.255 area 0
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+Verify with: show ip ospf neighbor, show ip route ospf, show ip protocols.
+OSPF neighbors stay in INIT state when hello/dead timers or area ids do not match.

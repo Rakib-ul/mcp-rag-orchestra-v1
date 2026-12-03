@@ -1,0 +1,16 @@
+{
+  "id": "53a58c2c",
+  "status": "rejected",
+  "device": "R3",
+  "commands": [
+    "hostname router3"
+  ],
+  "verify_commands": [
+    "show running-config | include hostname"
+  ],
+  "reason": "Set hostname to router3 (template: set_hostname)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-23T12:11:06",
+  "reject_reason": ""
+}

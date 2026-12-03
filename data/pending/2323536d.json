@@ -1,0 +1,22 @@
+{
+  "id": "2323536d",
+  "status": "applied",
+  "device": "R1",
+  "commands": [
+    "router ospf 1",
+    "network 10.1.1.0 0.0.0.255 area 0"
+  ],
+  "verify_commands": [
+    "show ip ospf neighbor",
+    "show ip protocols | section ospf"
+  ],
+  "reason": "OSPF 1 area 0: networks discovered from live config; assumed process 1, area 0",
+  "warnings": [
+    "'router ospf 1': routing protocol change"
+  ],
+  "already_present": [],
+  "created": "2026-11-19T12:46:25",
+  "backup": "C:\\netai\\data\\backups\\R1_20261119_124724_before_2323536d.cfg",
+  "errors": [],
+  "applied": "2026-11-19T12:47:56"
+}

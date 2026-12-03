@@ -1,0 +1,17 @@
+{
+  "id": "e5fc1cdc",
+  "status": "rejected",
+  "device": "switch1",
+  "commands": [
+    "vlan 10",
+    "name Hr"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 10 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T15:52:14",
+  "reject_reason": ""
+}

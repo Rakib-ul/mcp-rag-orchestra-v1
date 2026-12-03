@@ -1,0 +1,16 @@
+{
+  "id": "6094b8f7",
+  "status": "rejected",
+  "device": "router2",
+  "commands": [
+    "hostname R2"
+  ],
+  "verify_commands": [
+    "show running-config | include hostname"
+  ],
+  "reason": "Set hostname to R2 (template: set_hostname)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-23T12:36:13",
+  "reject_reason": ""
+}

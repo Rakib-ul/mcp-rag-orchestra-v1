@@ -1,0 +1,19 @@
+{
+  "id": "c23cd3d9",
+  "status": "rejected",
+  "device": "switch1",
+  "commands": [
+    "vlan 20",
+    "name IT"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 20 (template: create_vlan)",
+  "warnings": [
+    "Could not read current config to compare (TimeoutError)."
+  ],
+  "already_present": [],
+  "created": "2026-11-24T17:06:58",
+  "reject_reason": ""
+}

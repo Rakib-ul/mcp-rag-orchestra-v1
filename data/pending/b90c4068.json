@@ -1,0 +1,17 @@
+{
+  "id": "b90c4068",
+  "status": "rejected",
+  "device": "switch2",
+  "commands": [
+    "interface Vlan10",
+    "no shutdown"
+  ],
+  "verify_commands": [
+    "show ip interface brief"
+  ],
+  "reason": "Bring Vlan10 up (administratively) (template: interface_state)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T17:01:34",
+  "reject_reason": ""
+}

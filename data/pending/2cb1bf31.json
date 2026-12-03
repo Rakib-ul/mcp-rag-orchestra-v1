@@ -1,0 +1,21 @@
+{
+  "id": "2cb1bf31",
+  "status": "applied",
+  "device": "R2",
+  "commands": [
+    "ip route 10.10.10.0 255.255.255.0 192.168.10.1"
+  ],
+  "verify_commands": [
+    "show ip route static",
+    "show ip interface brief"
+  ],
+  "reason": "Static routes toward the other device via 192.168.10.1",
+  "warnings": [
+    "'ip route 10.10.10.0 255.255.255.0 192.168.10.1': static route change"
+  ],
+  "already_present": [],
+  "created": "2026-11-23T13:33:55",
+  "backup": "C:\\netai\\data\\backups\\R2_20261123_133410_before_2cb1bf31.cfg",
+  "errors": [],
+  "applied": "2026-11-23T13:34:42"
+}

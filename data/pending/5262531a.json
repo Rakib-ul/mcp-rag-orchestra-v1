@@ -1,0 +1,23 @@
+{
+  "id": "5262531a",
+  "status": "applied",
+  "device": "R2",
+  "commands": [
+    "interface e0/0",
+    "ip address 10.10.20.1 255.255.255.0",
+    "no shutdown"
+  ],
+  "verify_commands": [
+    "show running-config interface e0/0",
+    "show ip interface brief"
+  ],
+  "reason": "Set e0/0 to 10.10.20.1 255.255.255.0 (template: interface_ip)",
+  "warnings": [
+    "'ip address 10.10.20.1 255.255.255.0': changes an IP address: if this is the management interface you may lose access"
+  ],
+  "already_present": [],
+  "created": "2026-11-23T12:19:35",
+  "backup": "C:\\netai\\data\\backups\\R2_20261123_121958_before_5262531a.cfg",
+  "errors": [],
+  "applied": "2026-11-23T12:20:30"
+}

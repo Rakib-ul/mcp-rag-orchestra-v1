@@ -1,0 +1,23 @@
+{
+  "id": "6798dbd5",
+  "status": "applied",
+  "device": "R2",
+  "commands": [
+    "interface e0/1",
+    "ip address 192.168.10.10 255.255.255.0",
+    "no shutdown"
+  ],
+  "verify_commands": [
+    "show running-config interface e0/1",
+    "show ip interface brief"
+  ],
+  "reason": "Set e0/1 to 192.168.10.10 255.255.255.0 (template: interface_ip)",
+  "warnings": [
+    "'ip address 192.168.10.10 255.255.255.0': changes an IP address: if this is the management interface you may lose access"
+  ],
+  "already_present": [],
+  "created": "2026-11-23T13:31:35",
+  "backup": "C:\\netai\\data\\backups\\R2_20261123_133144_before_6798dbd5.cfg",
+  "errors": [],
+  "applied": "2026-11-23T13:32:16"
+}

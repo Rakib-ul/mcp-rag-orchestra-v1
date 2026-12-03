@@ -1,0 +1,19 @@
+{
+  "id": "d86cd110",
+  "status": "applied",
+  "device": "switch1",
+  "commands": [
+    "vlan 10",
+    "name Hr"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 10 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T15:54:59",
+  "backup": "C:\\netai\\data\\backups\\switch1_20261124_155516_before_d86cd110.cfg",
+  "errors": [],
+  "applied": "2026-11-24T15:55:57"
+}

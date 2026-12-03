@@ -1,0 +1,18 @@
+{
+  "id": "1dca276d",
+  "status": "applied",
+  "device": "R2",
+  "commands": [
+    "hostname router2"
+  ],
+  "verify_commands": [
+    "show running-config | include hostname"
+  ],
+  "reason": "Set hostname to router2 (template: set_hostname)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-23T12:10:51",
+  "backup": "C:\\netai\\data\\backups\\R2_20261123_121133_before_1dca276d.cfg",
+  "errors": [],
+  "applied": "2026-11-23T12:11:56"
+}

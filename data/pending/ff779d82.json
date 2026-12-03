@@ -1,0 +1,20 @@
+{
+  "id": "ff779d82",
+  "status": "rejected",
+  "device": "R1",
+  "commands": [
+    "router ospf 1",
+    "network 10.1.1.0 0.0.0.255 area 0"
+  ],
+  "verify_commands": [
+    "show ip ospf neighbor",
+    "show ip protocols | section ospf"
+  ],
+  "reason": "Enable OSPF 1 on 10.1.1.0 0.0.0.255 in area 0 (template: ospf_network)",
+  "warnings": [
+    "'router ospf 1': routing protocol change"
+  ],
+  "already_present": [],
+  "created": "2026-11-15T17:44:04",
+  "reject_reason": "yes"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "9d0a49da",
+  "status": "rejected",
+  "device": "R1",
+  "commands": [
+    "vlan 10",
+    "name HR"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 10 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T15:46:43",
+  "reject_reason": ""
+}

@@ -1,0 +1,18 @@
+{
+  "id": "7f1e0ae3",
+  "status": "applied",
+  "device": "switch1",
+  "commands": [
+    "vlan 10"
+  ],
+  "verify_commands": [
+    "show vlan brief"
+  ],
+  "reason": "Create VLAN 10 (template: create_vlan)",
+  "warnings": [],
+  "already_present": [],
+  "created": "2026-11-24T16:57:15",
+  "backup": "C:\\netai\\data\\backups\\switch1_20261124_165845_before_7f1e0ae3.cfg",
+  "errors": [],
+  "applied": "2026-11-24T16:59:12"
+}
